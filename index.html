@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>PHANTOM WORLD — Enter the Unknown</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a>
+    <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav>
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> THE ULTIMATE ARCADE EXPERIENCE</div>
+        <h1>ENTER THE<br><em>UNKNOWN.</em></h1>
+        <p class="hero-sub">A world beyond ordinary. Choose your game, test your skills, and make your mark.</p>
+        <div class="hero-actions"><a class="btn btn-gold" href="#games">EXPLORE GAMES <span>↗</span></a><button class="btn btn-ghost" id="quickPlay">QUICK PLAY</button></div>
+        <div class="hero-stats"><div><b>04</b><span>ARCADE GAMES</span></div><i></i><div><b>∞</b><span>WAYS TO PLAY</span></div><i></i><div><b>01</b><span>YOUR WORLD</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Decorative golden phantom emblem">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="sigil"><div class="sigil-inner">P</div><span class="sigil-star star-a">✦</span><span class="sigil-star star-b">✧</span></div>
+        <div class="art-caption"><span>EST. MMXXVI</span><span>PLAY WITHOUT LIMITS</span></div>
+      </div>
+      <div class="scroll-note">SCROLL TO DISCOVER <span>↓</span></div>
+    </section>
+
+    <section class="games-section" id="games">
+      <div class="section-heading"><div><div class="eyebrow"><span></span> PICK YOUR CHALLENGE</div><h2>THE <em>GAME VAULT</em></h2></div><p>Four doors. Countless rematches.<br>Which world will you enter?</p></div>
+      <div class="game-grid">
+        <article class="game-card featured" data-game="tictactoe"><div class="card-top"><span>01 / STRATEGY</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-ttt">×<small>○</small></div><h3>TIC TAC TOE</h3><p>Outsmart your opponent. Every move matters.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
+        <article class="game-card" data-game="snake"><div class="card-top"><span>02 / ARCADE</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-snake">〰</div><h3>PHANTOM SNAKE</h3><p>Collect, grow, and survive for the high score.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
+        <article class="game-card" data-game="memory"><div class="card-top"><span>03 / MEMORY</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-memory">◇</div><h3>MEMORY VAULT</h3><p>Find every matching pair with fewer moves.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
+        <article class="game-card" data-game="reaction"><div class="card-top"><span>04 / SPEED</span><span class="status">PLAY NOW</span></div><div class="game-icon icon-reaction">⚡</div><h3>REACTION RUSH</h3><p>Wait for the signal. Tap fast. Beat your best.</p><button class="card-link">ENTER GAME <span>↗</span></button></article>
+      </div>
+    </section>
+
+    <section class="about-section" id="about"><div class="about-symbol">✦</div><div><div class="eyebrow"><span></span> THE PHANTOM CODE</div><h2>PLAY BOLD.<br><em>STAY LEGENDARY.</em></h2><p>PHANTOM WORLD is your personal arcade — built for quick challenges, friendly rivalries, and new high scores. The vault is open. Make every move count.</p></div></section>
+  </main>
+
+  <footer><a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a><span>ENTER THE UNKNOWN. RULE YOUR GAME.</span><span>© 2026 PHANTOM WORLD</span></footer>
+
+  <div class="modal-backdrop" id="gameModal" aria-hidden="true">
+    <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="close-modal" id="closeModal" aria-label="Close game">×</button>
+      <div class="modal-kicker">PHANTOM ARCADE / LIVE SESSION</div><h2 id="modalTitle">GAME TITLE</h2>
+      <div id="gameArea"></div>
+    </section>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
