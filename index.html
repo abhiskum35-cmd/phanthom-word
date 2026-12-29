@@ -11,11 +11,21 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="intro-screen" id="introScreen" aria-label="PHANTOM WORLD intro">
+    <div class="intro-rings"><div class="intro-sigil">P</div></div>
+    <p class="intro-kicker">A NEW REALM AWAKENS</p>
+    <h1>PHANTOM <em>WORLD</em></h1>
+    <p class="intro-tagline">ENTER THE UNKNOWN. RULE THE GAME.</p>
+    <div class="intro-loader"><span></span></div>
+  </div>
   <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
   <header class="topbar">
     <a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a>
     <nav><a href="#home">Home</a><a href="#games">Games</a><a href="#about">About</a></nav>
-    <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+    <div class="top-actions">
+      <button class="player-chip" id="playerButton" aria-label="Open player profile"><span class="avatar-mini" id="avatarMini">P</span><span><b id="navPlayerName">GUEST PLAYER</b><small id="navPlayerLevel">LEVEL 1</small></span></button>
+      <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">♫ <span>Sound off</span></button>
+    </div>
   </header>
 
   <main>
@@ -25,7 +35,7 @@
         <h1>ENTER THE<br><em>UNKNOWN.</em></h1>
         <p class="hero-sub">A world beyond ordinary. Choose your game, test your skills, and make your mark.</p>
         <div class="hero-actions"><a class="btn btn-gold" href="#games">EXPLORE GAMES <span>↗</span></a><button class="btn btn-ghost" id="quickPlay">QUICK PLAY</button></div>
-        <div class="hero-stats"><div><b>04</b><span>ARCADE GAMES</span></div><i></i><div><b>∞</b><span>WAYS TO PLAY</span></div><i></i><div><b>01</b><span>YOUR WORLD</span></div></div>
+        <div class="hero-stats"><div><b>04</b><span>ARCADE GAMES</span></div><i></i><div><b id="heroXp">0</b><span>YOUR XP</span></div><i></i><div><b id="heroLevel">01</b><span>PLAYER LEVEL</span></div></div>
       </div>
       <div class="hero-art" aria-label="Decorative golden phantom emblem">
         <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
@@ -33,6 +43,18 @@
         <div class="art-caption"><span>EST. MMXXVI</span><span>PLAY WITHOUT LIMITS</span></div>
       </div>
       <div class="scroll-note">SCROLL TO DISCOVER <span>↓</span></div>
+    </section>
+
+    <section class="player-dashboard" id="playerDashboard">
+      <div class="dashboard-head"><div><div class="eyebrow"><span></span> YOUR PHANTOM PROFILE</div><h2>PLAYER <em>STATUS</em></h2></div><button class="text-action" id="editProfile">EDIT PROFILE ↗</button></div>
+      <div class="dashboard-grid">
+        <div class="profile-card"><div class="profile-avatar" id="profileAvatar">P</div><div class="profile-main"><span class="profile-label">CURRENT PLAYER</span><h3 id="profileName">GUEST PLAYER</h3><p id="profileTitle">Rookie Explorer</p><div class="xp-track"><span id="xpBar"></span></div><small id="xpText">0 / 100 XP TO LEVEL 2</small></div><div class="level-orb"><b id="profileLevel">1</b><small>LEVEL</small></div></div>
+        <div class="mini-stat"><span>PHANTOM COINS</span><b id="coinCount">0</b><small>Earn coins by playing</small></div>
+        <div class="mini-stat"><span>MATCHES PLAYED</span><b id="matchCount">0</b><small>Your arcade journey</small></div>
+        <div class="mini-stat"><span>DAILY STREAK</span><b id="streakCount">1 <i>DAY</i></b><small id="streakNote">Keep your streak alive</small></div>
+      </div>
+      <div class="mission-row"><div><span class="profile-label">DAILY MISSION</span><b id="missionTitle">Play 2 arcade rounds</b><small id="missionProgress">0 / 2 rounds completed</small></div><div class="mission-track"><span id="missionBar"></span></div><span class="mission-reward">+25 XP</span></div>
+      <div class="achievement-row"><span class="profile-label">ACHIEVEMENTS</span><div id="achievementList" class="achievement-list"><span class="achievement locked">✦ First Steps</span><span class="achievement locked">♛ Vault Keeper</span><span class="achievement locked">⚡ Quick Hands</span></div></div>
     </section>
 
     <section class="games-section" id="games">
@@ -49,6 +71,16 @@
   </main>
 
   <footer><a class="brand" href="#home"><span class="brand-mark">P</span><span>PHANTOM<span class="gold"> WORLD</span></span></a><span>ENTER THE UNKNOWN. RULE YOUR GAME.</span><span>© 2026 PHANTOM WORLD</span></footer>
+
+  <div class="profile-backdrop" id="profileModal" aria-hidden="true">
+    <section class="profile-dialog" role="dialog" aria-modal="true" aria-labelledby="profileDialogTitle">
+      <button class="close-modal" id="closeProfile" aria-label="Close profile">×</button>
+      <div class="modal-kicker">IDENTITY / PLAYER SETUP</div><h2 id="profileDialogTitle">CREATE YOUR <em>LEGEND</em></h2>
+      <label for="usernameInput">PLAYER USERNAME</label><input class="field profile-input" id="usernameInput" maxlength="18" autocomplete="nickname" placeholder="Choose a username">
+      <label>CHOOSE YOUR AVATAR</label><div class="avatar-choices" id="avatarChoices"><button type="button" class="avatar-choice selected" data-avatar="P">P</button><button type="button" class="avatar-choice" data-avatar="✦">✦</button><button type="button" class="avatar-choice" data-avatar="♛">♛</button><button type="button" class="avatar-choice" data-avatar="☾">☾</button><button type="button" class="avatar-choice" data-avatar="⚡">⚡</button></div>
+      <p class="game-info">Your guest profile is saved on this device. No social login or account password is required.</p><button class="game-btn profile-save" id="saveProfile">SAVE PLAYER PROFILE</button>
+    </section>
+  </div>
 
   <div class="modal-backdrop" id="gameModal" aria-hidden="true">
     <section class="game-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
